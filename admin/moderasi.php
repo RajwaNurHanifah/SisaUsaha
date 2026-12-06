@@ -1,0 +1,3 @@
+<?php
+if (!defined('SISAUSAHA_ENTRY')) {http_response_code(403); exit;}
+heading('Moderasi Bahan','Periksa kategori, deskripsi, dan kelayakan bahan sebelum tayang.');echo '<section class="card"><h2>Antrean moderasi</h2>';tablehead(['Nama bahan','Pemilik UMKM','Kategori','Status','Aksi']);foreach(rows("SELECT m.*,u.name AS seller FROM materials m JOIN users u ON u.id=m.seller_id WHERE m.status<>'Draf'") as $m){echo '<tr>';cells([$m['name'],$m['seller'],$m['category'],$m['status']]);echo '<td>';formstart('moderate');hidden('mid',$m['id']);choices('status',['Disetujui','Ditinjau','Ditolak']);echo '<button>Simpan</button></form></td></tr>';}tableend();echo '</section>';

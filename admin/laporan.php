@@ -1,0 +1,3 @@
+<?php
+if (!defined('SISAUSAHA_ENTRY')) {http_response_code(403); exit;}
+heading('Laporan & Sengketa','Pantau laporan pengguna dan sengketa transaksi hingga selesai.');echo '<section class="card"><h2>Antrean laporan</h2>';tablehead(['Kasus','Deskripsi','Dilaporkan','Status','Aksi']);foreach(rows('SELECT * FROM reports ORDER BY id DESC') as $r){echo '<tr>';cells([$r['title'],$r['description'],$r['created_at'],$r['status']]);echo '<td>';formstart('reportstatus');hidden('rid',$r['id']);choices('status',['Ditinjau','Selesai']);echo '<button>Simpan</button></form></td></tr>';}tableend();echo '</section>';
